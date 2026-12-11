@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Calculation tests</title>
+</head>
+<body>
+  <h1>Calculation tests</h1>
+  <pre id="results"></pre>
+  <script src="calc.js"></script>
+  <script>
+    const lines = [];
+    let failed = 0;
+    function check(name, actual, expected) {
+      const ok = JSON.stringify(actual) === JSON.stringify(expected);
+      if (!ok) failed++;
+      lines.push(`${ok ? "PASS" : "FAIL"}  ${name}` + (ok ? "" : `: got ${JSON.stringify(actual)}, expected ${JSON.stringify(expected)}`));
+    }
+
+    const man = { age: 30, sex: "male", height: 175, weight: 70, goal: "maintain" };
+    const smallWoman = { age: 60, sex: "female", height: 150, weight: 45, goal: "lose" };
+
+    check("resting burn, male", restingBurn(man), 1648.75);
+    check("resting burn, female", restingBurn({ ...man, sex: "female" }), 1482.75);
+    check("maintain target", baseTarget(man).target, 1979);
+    check("lose target", baseTarget({ ...man, goal: "lose" }).target, 1479 < 1500 ? 1500 : 1479);
+    check("gain target", baseTarget({ ...man, goal: "gain" }).target, 2279);
+    check("minimum is enforced", baseTarget(smallWoman), { maintenance: 1112, target: 1200, raisedToMinimum: true });
+    check("exercise burn", exerciseBurn(4.3, 70, 60), 301);
+    check("suggested minutes", suggestion({ name: "Walk", met: 4.3 }, 70, 400), { name: "Walk", minutes: 80, burns: 401, capped: false });
+    check("suggestion is capped", suggestion({ name: "Walk", met: 4.3 }, 70, 2000), { name: "Walk", minutes: 90, burns: 452, capped: true });
+
+    lines.unshift(failed ? `${failed} FAILED` : `All ${lines.length} tests passed`, "");
+    document.getElementById("results").textContent = lines.join("\n");
+  </script>
+</body>
+</html>

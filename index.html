@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HealthApp</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>HealthApp</h1>
+    <p class="tagline">Eat well. Move more. Feel good.</p>
+    <p id="date"></p>
+  </header>
+
+  <main>
+    <section>
+      <h2>Today</h2>
+      <p id="need-profile">Save your profile to see your target.</p>
+      <div id="summary" hidden>
+        <div class="stats">
+          <div><strong id="eaten"></strong><span>eaten</span></div>
+          <div><strong id="burned"></strong><span>exercise</span></div>
+          <div><strong id="target"></strong><span>target</span></div>
+          <div><strong id="remaining"></strong><span id="remaining-label"></span></div>
+        </div>
+        <p class="note" id="target-note"></p>
+      </div>
+    </section>
+
+    <section id="suggestions-section" hidden>
+      <h2>Ways to close the gap</h2>
+      <p id="suggestion-intro"></p>
+      <ul id="suggestions"></ul>
+      <details>
+        <summary>Activities I like</summary>
+        <div id="likes"></div>
+      </details>
+    </section>
+
+    <section>
+      <h2>Food</h2>
+      <form id="food-form">
+        <label>Food
+          <input id="food-name" list="food-list" required autocomplete="off" placeholder="Search or type a new food">
+        </label>
+        <datalist id="food-list"></datalist>
+        <label>Servings
+          <input id="food-servings" type="number" min="0.25" max="20" step="0.25" value="1" required>
+        </label>
+        <label>Calories per serving
+          <input id="food-kcal" type="number" min="0" max="5000" step="1" required>
+        </label>
+        <button>Add food</button>
+      </form>
+      <ul id="food-log"></ul>
+    </section>
+
+    <section>
+      <h2>Exercise</h2>
+      <form id="exercise-form">
+        <label>Activity
+          <select id="exercise-name"></select>
+        </label>
+        <label>Minutes
+          <input id="exercise-minutes" type="number" min="1" max="600" step="1" required>
+        </label>
+        <button>Add exercise</button>
+      </form>
+      <p class="note" id="exercise-hint"></p>
+      <ul id="exercise-log"></ul>
+    </section>
+
+    <section>
+      <h2>Profile</h2>
+      <form id="profile-form">
+        <label>Age (18 or over)
+          <input name="age" type="number" min="18" max="100" required>
+        </label>
+        <label>Sex (used by the formula)
+          <select name="sex">
+            <option value="female">Female</option>
+            <option value="male">Male</option>
+          </select>
+        </label>
+        <label>Height (cm)
+          <input name="height" type="number" min="120" max="230" step="any" required>
+        </label>
+        <label>Weight (kg)
+          <input name="weight" type="number" min="30" max="300" step="any" required>
+        </label>
+        <label>Goal
+          <select name="goal">
+            <option value="lose">Lose weight</option>
+            <option value="maintain" selected>Maintain weight</option>
+            <option value="gain">Gain weight</option>
+          </select>
+        </label>
+        <button>Save profile</button>
+      </form>
+      <p class="note" id="profile-status" role="status"></p>
+    </section>
+  </main>
+
+  <footer>All numbers are estimates, not medical advice. Data stays in this browser.</footer>
+
+  <script src="calc.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
